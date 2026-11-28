@@ -7,6 +7,7 @@ rows = []
 for page in range(1, 51):
     url = f"https://books.toscrape.com/catalogue/page-{page}.html"
     res = requests.get(url)
+    res.encoding = "utf-8"
     if res.status_code != 200:
         break
     soup = BeautifulSoup(res.text, "html.parser")
